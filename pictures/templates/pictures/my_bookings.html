@@ -1,0 +1,45 @@
+{% extends 'pictures/base.html' %}
+{% block content %}
+<h2 class="mb-4">🎟️ My Bookings</h2>
+
+{% if bookings %}
+<div class="row">
+    {% for booking in bookings %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 {% if booking.status == 'cancelled' %}border-secondary bg-light{% endif %}">
+            <div class="card-header {% if booking.status == 'cancelled' %}bg-secondary text-white{% else %}bg-primary text-white{% endif %}">
+                <strong>{{ booking.booking_id }}</strong>
+                <span class="badge {% if booking.status == 'cancelled' %}bg-dark{% else %}bg-success{% endif %} float-end">
+                     {{ booking.get_status_display }}
+                </span>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ booking.movie.name }}</h5>
+                <p class="card-text">
+                     📅 {{ booking.movie.date|date:"D, d M Y · H:i" }}<br>
+                     📍 {{ booking.movie.venue.name }}, {{ booking.movie.venue.city.name }}<br>
+                     🪑 Seats: {% for seat in booking.seats.all %}{{ seat }}{% if not forloop.last %}, {% endif %}{% endfor %}<br>
+                     🎫 Tickets: {{ booking.number_of_tickets }}<br>
+                     📅  Booked on: {{ booking.booked_at|date:"d M Y, H:i" }}
+                </p>
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'pictures:booking_confirmation' booking.booking_id %}" class="btn btn-sm btn-outline-primary">View QR</a>
+                    {% if booking.status == 'confirmed' and booking.movie.date > now %}
+                    <a href="{% url 'pictures:cancel_booking' booking.booking_id %}" 
+                       class="btn btn-sm btn-danger" 
+                       onclick="return confirm('Are you sure you want to cancel this booking? Seats will be freed.');">
+                       Cancel Booking
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    You haven't made any bookings yet. <a href="{% url 'pictures:movie_list' %}">Browse movies</a> to book tickets.
+</div>
+{% endif %}
+{% endblock %}

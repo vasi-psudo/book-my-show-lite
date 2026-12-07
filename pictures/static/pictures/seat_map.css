@@ -1,0 +1,48 @@
+.screen {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    width: 80%;
+    margin: 20px auto;
+    border-radius: 8px;
+}
+.seat-map {
+    display: inline-block;
+    margin: 0 auto;
+}
+.seat-row {
+    display: flex;
+    align-items: center;
+    margin: 5px 0;
+}
+.row-label {
+    width: 30px;
+    font-weight: bold;
+}
+.seat {
+    margin: 5px;
+    cursor: pointer;
+}
+.seat input {
+    display: none;
+}
+.seat span {
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    text-align: center;
+    border-radius: 8px;
+    background-color: #28a745;  /* green = available */
+    color: white;
+    font-weight: bold;
+}
+.seat.booked span {
+    background-color: #dc3545;  /* red = booked */
+    cursor: not-allowed;
+}
+.seat.available input:checked + span {
+    background-color: #ffc107;
+    color: black;
+}

@@ -1,0 +1,18 @@
+{% extends 'pictures/base.html' %}
+{% block content %}
+<div class="card border-success">
+    <div class="card-header bg-success text-white text-center"><h3>✅ Booking Confirmed!</h3></div>
+    <div class="card-body text-center">
+        <h5>Booking ID: <code>{{ booking.booking_id }}</code></h5>
+        <p><strong>Movie:</strong> {{ booking.movie.name }}<br>
+        <strong>Showtime:</strong> {{ booking.movie.date }}<br>
+        <strong>Seats:</strong> {% for seat in booking.seats.all %}{{ seat }}{% if not forloop.last %}, {% endif %}{% endfor %}<br>
+        <strong>Name:</strong> {{ booking.customer_name }}</p>
+        {% if booking.qr_code %}
+        <img src="{{ booking.qr_code.url }}" alt="QR Code" style="width:200px;height:200px;">
+        <p class="mt-2">Scan at cinema for entry.</p>
+        {% endif %}
+        <a href="{% url 'pictures:movie_list' %}" class="btn btn-primary">Back to Movies</a>
+    </div>
+</div>
+{% endblock %}

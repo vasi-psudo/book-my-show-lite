@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"></head>
+<body>
+    <h2>Booking Confirmed!</h2>
+    <p>Hello {{ booking.customer_name }},</p>
+    <p>Your booking for <strong>{{ booking.movie.name }}</strong> is confirmed.</p>
+    <p><strong>Booking ID:</strong> {{ booking.booking_id }}</p>
+    <p><strong>Seats:</strong> {% for seat in booking.seats.all %}{{ seat }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    <p><strong>Showtime:</strong> {{ booking.movie.date }}</p>
+    <p><strong>Venue:</strong> {{ booking.movie.venue }}</p>
+    {% if booking.qr_code %}
+    <p>Scan the QR code at the cinema:</p>
+    <img src="{{ booking.qr_code.url }}" alt="QR Code" style="width:200px;">
+    {% endif %}
+    <p>Thank you for booking with MovieHub Lite!</p>
+</body>
+</html>

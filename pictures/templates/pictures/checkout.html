@@ -1,0 +1,21 @@
+{% extends 'pictures/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h3>Checkout</h3>
+            </div>
+            <div class="card-body">
+                <h5>{{ movie.name }}</h5>
+                <p>Seats: {% for s in seats %}{{ s }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                <p>Total: ₹{{ total }} (mock payment)</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success">Confirm & Pay (Mock)</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

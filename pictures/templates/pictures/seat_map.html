@@ -1,0 +1,37 @@
+{% extends 'pictures/base.html' %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'pictures/seat_map.css' %}">
+{% endblock %}
+{% block content %}
+<div class="text-center">
+    <h2>🎬 {{ movie.name }}</h2>
+    <p><strong>Showtime:</strong> {{ movie.date|date:"D, d M Y · H:i" }}</p>
+    <p><strong>Cinema:</strong> {{ movie.venue.name }}, {{ movie.venue.city.name }}</p>
+</div>
+
+<div class="screen">🎥 SCREEN</div>
+
+<form method="post" action="{% url 'pictures:seat_map' movie.id %}" class="text-center">
+    {% csrf_token %}
+    <div class="seat-map-container">
+        <div class="seat-map">
+            {% for row, seats in rows.items %}
+            <div class="seat-row">
+                <div class="row-label">{{ row }}</div>
+                <div class="seats-in-row">
+                    {% for seat in seats %}
+                    <label class="seat {% if seat.is_booked %}booked{% else %}available{% endif %}">
+                        <input type="checkbox" name="selected_seats" value="{{ seat.id }}" {% if seat.is_booked %}disabled{% endif %}>
+                        <span>{{ seat.seat_number }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success mt-3">Book Selected Seats</button>
+</form>
+<a href="{% url 'pictures:movie_list' %}" class="btn btn-secondary mt-2">← Back to Movies</a>
+{% endblock %}
